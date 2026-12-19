@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LuckTest — Проверь свою удачу</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMTAgLTExMCAyMjAgMjMwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDI9Ii4zIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2E3ZmI0ZiIvPjxzdG9wIG9mZnNldD0iLjU0IiBzdG9wLWNvbG9yPSIjMzJkODQ0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDA5NzU1Ii8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJiIiB4Mj0iLjMiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNWNlYTM1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDA4MjRiIi8+PC9saW5lYXJHcmFkaWVudD4KPGcgaWQ9ImxlYWYiPgo8cGF0aCBmaWxsPSJ1cmwoI2EpIiBkPSJNMCAtNEMtMTkgLTEzIC01MCAtNDIgLTQ4IC02N0MtNDcgLTk2IC0xNiAtMTA3IDAgLTg2QzE2IC0xMDcgNDcgLTk2IDQ4IC02N0M1MCAtNDIgMTkgLTEzIDAgLTQiLz4KPHBhdGggZmlsbD0idXJsKCNiKSIgZD0iTTAgLTRRLTQgLTQ2IDAgLTg2QzE2IC0xMDcgNDcgLTk2IDQ4IC02N0M1MCAtNDIgMTkgLTEzIDAgLTQiLz4KPHBhdGggZD0iTS0zOSAtNjhRLTM2IC04OSAtMTggLTg3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMGZmYWIiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuOCIvPgo8L2c+PC9kZWZzPgo8cGF0aCBkPSJNMCAwUTE1IDc4IC00NSAxMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA1OGQ0MiIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKC0zMikiPjx1c2UgaHJlZj0iI2xlYWYiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InJvdGF0ZSg5MCkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InJvdGF0ZSgxODApIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSIvPjwvZz4KPC9zdmc+Cg=="><style>*{box-sizing:border-box}
+:root{--ink:#12392d;--green:#06894e;--line:#deebe2}
+body{margin:0;color:var(--ink);font:16px Arial,sans-serif;background:#f7fbf7}
+button,a,input{font:inherit;color:inherit}
+button,a{font-weight:700;cursor:pointer;text-decoration:none}
+button{border:none;border-radius:14px;background:var(--green);color:white;padding:13px 24px}
+button:hover{filter:brightness(.95)}
+button:focus-visible,a:focus-visible{outline:3px solid #e6a51c;outline-offset:4px}
+header{background:white;border-bottom:1px solid var(--line)}
+nav,.brand,.odds,.row,h3{display:flex;align-items:center}
+nav{height:76px;max-width:1160px;margin:auto;padding:0 24px;gap:32px}
+.brand{font-size:29px;font-weight:1000;letter-spacing:-1.6px;margin-right:auto}
+.brand img{width:39px;margin-right:7px}
+.brand span,h1 span,.link:hover{color:var(--green)}
+.link{background:none;color:var(--ink);font-size:15px;padding:8px 0}
+#account{overflow:hidden;text-overflow:ellipsis;max-width:28%}
+.hero{text-align:center;position:relative;isolation:isolate;padding:50px 12px 42px;background:linear-gradient(#e2faf2,#f8ffdf);overflow:hidden}
+.land,.land svg{position:absolute;inset:0;z-index:-1}
+.land svg{width:100%;height:43%;top:auto}
+.cloud,.cloud:before,.cloud:after{position:absolute;background:white;border-radius:60px}
+.cloud{width:160px;height:36px;top:31%;left:10%;opacity:.8}
+.cloud:before,.cloud:after{content:'';width:73px;height:73px;bottom:0;left:25px}
+.cloud:after{width:55px;height:55px;left:80px}
+.right{top:22%;left:auto;right:9%;transform:scale(.75)}
+.land i{position:absolute;bottom:2%;left:5%;width:110px;height:120px;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMTAgLTExMCAyMjAgMjMwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDI9Ii4zIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2E3ZmI0ZiIvPjxzdG9wIG9mZnNldD0iLjU0IiBzdG9wLWNvbG9yPSIjMzJkODQ0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDA5NzU1Ii8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJiIiB4Mj0iLjMiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNWNlYTM1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDA4MjRiIi8+PC9saW5lYXJHcmFkaWVudD4KPGcgaWQ9ImxlYWYiPgo8cGF0aCBmaWxsPSJ1cmwoI2EpIiBkPSJNMCAtNEMtMTkgLTEzIC01MCAtNDIgLTQ4IC02N0MtNDcgLTk2IC0xNiAtMTA3IDAgLTg2QzE2IC0xMDcgNDcgLTk2IDQ4IC02N0M1MCAtNDIgMTkgLTEzIDAgLTQiLz4KPHBhdGggZmlsbD0idXJsKCNiKSIgZD0iTTAgLTRRLTQgLTQ2IDAgLTg2QzE2IC0xMDcgNDcgLTk2IDQ4IC02N0M1MCAtNDIgMTkgLTEzIDAgLTQiLz4KPHBhdGggZD0iTS0zOSAtNjhRLTM2IC04OSAtMTggLTg3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMGZmYWIiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuOCIvPgo8L2c+PC9kZWZzPgo8cGF0aCBkPSJNMCAwUTE1IDc4IC00NSAxMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA1OGQ0MiIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKC0zMikiPjx1c2UgaHJlZj0iI2xlYWYiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InJvdGF0ZSg5MCkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InJvdGF0ZSgxODApIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSIvPjwvZz4KPC9zdmc+Cg==) center/contain no-repeat;transform:rotate(-25deg);opacity:.69}
+.land i:nth-of-type(2){left:16%;bottom:10%;width:46px;transform:rotate(22deg)}
+.land i:nth-of-type(3){left:auto;right:4%;bottom:6%;transform:rotate(28deg)}
+.land i:last-child{left:auto;right:16%;width:60px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.055em;font-weight:900}
+.hero p{margin:10px 0 19px;font-size:19px;color:#496659}
+.meter{display:grid;gap:2px}
+#score{font-size:54px;line-height:1;font-weight:900;letter-spacing:-2px}
+small{font-size:14px;color:#526e60}
+.orbit{display:grid;place-items:center;position:relative;width:240px;height:240px;margin:17px auto 23px;border-radius:50%}
+#play{width:208px;height:208px;border-radius:50%;border:5px solid white;padding:21px;background:linear-gradient(155deg,#fff,#eaffc7);box-shadow:0 8px #61c977,0 11px #13965c,0 20px 30px #218f4633,inset 0 0 0 2px #c7efa6;transition:transform .16s;touch-action:manipulation}
+#play img{width:100%;filter:drop-shadow(0 6px 2px #00793533);pointer-events:none}
+#play:hover{transform:translateY(-3px);filter:none}
+#play:active,#play.pressed{transform:translateY(6px) scale(.96)}
+.orbit b{position:absolute;color:#ffb91e;font-size:42px;left:-18%;top:12%}
+.orbit b:nth-child(2){left:105%;top:4%;font-size:29px}
+.orbit b:nth-child(3){left:111%;top:62%}
+.orbit b:nth-child(4){left:-10%;top:76%;font-size:23px}
+#status{font-size:20px;font-weight:bold;min-height:26px}
+.odds{justify-content:center;gap:20px;margin-top:17px;font-size:15px;font-weight:bold}
+.odds span{display:flex;align-items:center;gap:5px}
+.odds span:before{content:'';background:#1fc56c;width:9px;height:9px;border-radius:50%;margin-right:3px}
+.odds span+span:before{background:#ff8268}
+em{font-style:normal;font-weight:400}
+#boards{max-width:1060px;margin:auto;padding:42px 22px 80px}
+h2{text-align:center;font-size:34px;letter-spacing:-1.3px;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+article,dialog{background:white;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 5px 16px #163a2010;min-width:0}
+h3{font-size:21px;gap:12px;letter-spacing:-.6px;margin-bottom:16px}
+h3 span{background:#e2fae9;color:var(--green);width:40px;text-align:center;border-radius:12px;line-height:40px}
+article+article h3 span{background:#fff5d5;color:#e29900}
+article>div{max-height:430px;overflow:auto}
+.row{border-top:1px solid var(--line);padding:15px 4px;gap:12px}
+.row strong{margin-left:auto;color:var(--green);white-space:nowrap}
+.row small{min-width:30px}
+.row span,#name{overflow-wrap:anywhere}
+.mine{background:#efffed}
+.empty{padding:24px 0;color:#577367;text-align:center}
+dialog{color:inherit;width:min(420px,94%);padding:36px 28px 28px}
+dialog::backdrop{background:#0b352c66;backdrop-filter:blur(5px)}
+dialog p,label{display:block;line-height:1.55;margin-top:14px}
+#close{position:absolute;right:10px;top:8px;background:none;color:inherit;padding:5px 11px;font-size:25px}
+input{display:block;width:100%;padding:13px;border-radius:10px;border:1px solid #b6d6c6;margin:4px 0 12px}
+form button,#logout{width:100%;margin-top:14px}
+#error{color:#ae3d24;margin-top:10px}
+#profile{text-align:center}
+#profile h2{margin-top:12px}
+@media(max-width:720px){
+nav{height:65px;gap:15px;padding:0 14px}.brand{font-size:23px}.brand img{width:29px;margin-right:3px}
+nav a.link{display:none}.link,#account{font-size:14px}#account{padding:11px 15px}
+.hero{padding:34px 8px}.hero p{font-size:16px}.cloud{display:none}
+.land svg{height:25%;width:170%;left:-35%}.land i{display:none}
+.grid{grid-template-columns:1fr}#boards{padding:30px 14px}article{padding:18px}
+.odds{gap:12px;font-size:13px}.orbit{width:210px;height:210px}#play{width:180px;height:180px}
+h2{font-size:28px}.orbit b:nth-child(3){left:103%}}
+
+[hidden]{display:none!important}
+@media(max-width:390px){nav{gap:9px}.brand{font-size:21px}#account{padding:10px}h1{font-size:30px}}
+article{border:2px solid #45be80;background:#fcfffd;padding:0;overflow:hidden;box-shadow:0 6px 0 #c6efd4}
+article h3{margin:0;padding:17px 20px;background:linear-gradient(110deg,#cdf7da,#ebffef);color:#075b39;border-bottom:1px solid #89d9a7}
+article h3 span,article+article h3 span{color:white;background:#09844d;flex-shrink:0}
+article .row{padding:15px 20px;border-color:#ceebd8}
+article .row:first-child{border-top:none}
+article .row small{font-weight:bold;color:#16724a}
+article .row strong{background:#e2f9e9;padding:5px 10px;border-radius:20px}
+article .mine{background:#d7f9dd;box-shadow:inset 4px 0 #0ca458}
+#settings{padding:10px;background:#e2f8eb;color:#086c42;display:grid;place-items:center}
+#settings:hover{background:#d4f1de}
+#prefs select{display:block;width:100%;margin-top:7px;padding:12px;border-radius:12px;border:1px solid #89d9a7;color:var(--ink);background:white;font:inherit}
+#prefs label{font-weight:700}
+#volume{padding:0;margin:13px 0 23px;accent-color:var(--green);cursor:pointer}
+#level{float:right;color:var(--green)}
+#done{width:100%}
+.meter{gap:7px}
+#shake{display:inline-block;justify-self:center;line-height:1}
+#score{display:inline-block;transform-origin:50% 70%}
+#shake.active{animation:jitter .21s linear infinite}
+@keyframes jitter{
+  0%,100%{transform:translate(0)}
+  15%{transform:translate(var(--j),calc(var(--j)*-.5))}
+  34%{transform:translate(calc(var(--j)*-.8),calc(var(--j)*.4))}
+  50%{transform:translate(calc(var(--j)*.4),var(--j))}
+  68%{transform:translate(calc(var(--j)*-1),calc(var(--j)*-.6))}
+  86%{transform:translate(calc(var(--j)*.6),0)}
+}
+#score.pop{animation:pop .3s ease-out}
+@keyframes pop{0%,100%{transform:scale(1)}38%{transform:scale(var(--peak));color:#0aab54}}
+#score.lost{animation:lost .48s ease-out}
+@keyframes lost{0%,18%{color:#e93238}100%{color:var(--ink)}}
+@media(prefers-reduced-motion:reduce){#shake.active,#score.pop{animation:none}}
+@media(max-width:520px){nav{gap:9px;padding:0 10px}#settings{padding:7px}#account{padding:10px;max-width:23%}.brand{font-size:21px}.brand img{width:24px}#rules{font-size:13px;white-space:nowrap}article h3{font-size:19px;padding:14px}}
+@media(max-width:360px){nav{gap:6px;padding:0 6px}.brand img{display:none}#account{padding:9px 6px}#rules{font-size:12px}}
+
+main{background:#92593f}
+.hero{padding-bottom:158px}
+.land{bottom:68px}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:156px;pointer-events:none;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjE1NiIgdmlld0JveD0iMCAwIDgwMCAxNTYiPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJ0dXJmIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM5M2U0NjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzZmFmNTciLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InNvaWwiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzY0M2UzMiIvPjxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiM5ODVlNDIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5MjU5M2YiLz48L2xpbmVhckdyYWRpZW50Pgo8ZyBpZD0iZ3Jhc3MiPjxwYXRoIGZpbGw9IiM1MmI5NWIiIGQ9Ik0wIDBxLTQtMTAtMTItMTUgOSAwIDEzIDctMi05IDQtMTggNCAxMSAxIDE5IDYtNyAxMi02UTExLTkgOSAxWiIvPjxwYXRoIGZpbGw9IiNhMmU3NjciIGQ9Ik0wIDFxLTItNy04LTEwIDkgMCAxMiA3bDctNS00IDlaIi8+PC9nPgo8ZyBpZD0iYmxvb20iPgo8cGF0aCBzdHJva2U9IiMzODllNTIiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMi41IiBkPSJNMCAyUTMtMTUtMy0yNCIvPgo8cGF0aCBmaWxsPSIjNDJhZTU3IiBkPSJNMS03cTEtMTAgMTMtOVE5LTYgMS03TTEtNFEtOS00LTExLTEyIDAtMTIgMS00Ii8+CjxnIGZpbGw9IiNmZmZkZjUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0zIC0yNSkiPjxlbGxpcHNlIHJ4PSI0IiByeT0iMTAiLz48ZWxsaXBzZSByeD0iNCIgcnk9IjEwIiB0cmFuc2Zvcm09InJvdGF0ZSg2MCkiLz48ZWxsaXBzZSByeD0iNCIgcnk9IjEwIiB0cmFuc2Zvcm09InJvdGF0ZSgtNjApIi8+PGNpcmNsZSByPSI0IiBmaWxsPSIjZmZjMzMzIi8+PC9nPgo8L2c+CjxwYXRoIGlkPSJlZGdlIiBkPSJNMCA1M0M2NSA1MyA3MyAzNyAxNTEgNDNTMjUyIDY1IDMyMSA1OVM0MjYgNDQgNTAwIDUyUzYwMCA2MCA2NzggNDhTNzU0IDUzIDgwMCA1M1Y3M0M3NTQgNzMgNzU2IDU2IDY3OCA2OFM1NzQgODAgNTAwIDcyUzM5MCA3MyAzMjEgNzlTMjI5IDY5IDE1MSA2M1M2NSA3MyAwIDczWiIvPgo8ZyBpZD0icm9vdCIgZmlsbD0iI2UxYTQ2OCIgb3BhY2l0eT0iLjc2Ij4KPHBhdGggZD0iTS01IDBRLTkgMTMgNCAyOUwxIDQxIDEzIDU3IDcgNDEgMTAgMjhRLTIgMTcgNCAwWiIvPgo8cGF0aCBkPSJNNSAyNVExNSAxNiAyNCAyMEw0MCA5IDI1IDIzUTE1IDIwIDcgMzFaTTUgMzdMLTkgMzktMjEgNTItMTIgMzktMjUgMzQtOCAzNiA0IDMzWiIvPgo8L2c+PC9kZWZzPgo8cGF0aCBmaWxsPSJ1cmwoI3NvaWwpIiBkPSJNMCA2MUg4MDBWMTU2SDBaIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3Jvb3QiIHg9IjEwNCIgeT0iNzEiLz48dXNlIHhsaW5rOmhyZWY9IiNyb290IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNjggODApIHNjYWxlKC0uNzEgLjc4KSIvPjx1c2UgeGxpbms6aHJlZj0iI3Jvb3QiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU2MyA4MCkgc2NhbGUoLjggLjc2KSIvPjx1c2UgeGxpbms6aHJlZj0iI3Jvb3QiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5NiA2OSkgc2NhbGUoLTEgMS4xNSkiLz4KPGcgZmlsbD0iIzYxM2MzMCIgb3BhY2l0eT0iLjUyIj48ZWxsaXBzZSBjeD0iNDYiIGN5PSIxMTEiIHJ4PSI4IiByeT0iNSIvPjxlbGxpcHNlIGN4PSIyMTUiIGN5PSIxMDMiIHJ4PSI1IiByeT0iMyIvPjxlbGxpcHNlIGN4PSIzMjIiIGN5PSIxMzAiIHJ4PSI2IiByeT0iNCIvPjxlbGxpcHNlIGN4PSI0ODQiIGN5PSIxMDYiIHJ4PSI4IiByeT0iNSIvPjxlbGxpcHNlIGN4PSI2NDMiIGN5PSIxMjMiIHJ4PSI5IiByeT0iNiIvPjxlbGxpcHNlIGN4PSI3NTAiIGN5PSI5OSIgcng9IjQiIHJ5PSIzIi8+PC9nPgo8ZyBmaWxsPSIjZGY5NzYyIiBvcGFjaXR5PSIuNzIiPjxjaXJjbGUgY3g9IjYwIiBjeT0iMTA1IiByPSIzIi8+PGNpcmNsZSBjeD0iMTY0IiBjeT0iMTIzIiByPSI0Ii8+PGNpcmNsZSBjeD0iNDUxIiBjeT0iMTMyIiByPSIzIi8+PGNpcmNsZSBjeD0iNjI3IiBjeT0iMTE0IiByPSIzIi8+PGNpcmNsZSBjeD0iNzcwIiBjeT0iMTI5IiByPSI1Ii8+PC9nPgo8dXNlIHhsaW5rOmhyZWY9IiNlZGdlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDE2KSIgZmlsbD0iIzI1NWYzYiIvPgo8dXNlIHhsaW5rOmhyZWY9IiNlZGdlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDExKSIgZmlsbD0iIzI2ODg0NyIvPgo8dXNlIHhsaW5rOmhyZWY9IiNlZGdlIiBmaWxsPSIjOWRlYTcwIi8+Cjx1c2UgeGxpbms6aHJlZj0iI2VkZ2UiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgNSkiIGZpbGw9InVybCgjdHVyZikiLz4KPHVzZSB4bGluazpocmVmPSIjZ3Jhc3MiIHg9IjI1IiB5PSI1MyIvPjx1c2UgeGxpbms6aHJlZj0iI2dyYXNzIiB4PSIxMjMiIHk9IjQ2Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI2Jsb29tIiB4PSIxMDEiIHk9IjQ1Ii8+PHVzZSB4bGluazpocmVmPSIjYmxvb20iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgyIDQ4KSBzY2FsZSgtLjY3IC42NykiLz4KPHVzZSB4bGluazpocmVmPSIjZ3Jhc3MiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0NiA1OCkgc2NhbGUoLS44IC44KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNncmFzcyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzU5IDU4KSBzY2FsZSguNTUpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI2Jsb29tIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MTAgNTUpIHNjYWxlKC43OCkiLz4KPHVzZSB4bGluazpocmVmPSIjZ3Jhc3MiIHg9IjUyNiIgeT0iNTciLz48dXNlIHhsaW5rOmhyZWY9IiNncmFzcyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjQ1IDU0KSBzY2FsZSgtLjg1IC44NSkiLz4KPHVzZSB4bGluazpocmVmPSIjYmxvb20iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcwNCA0Nykgc2NhbGUoLTEgMSkiLz4KPC9zdmc+Cg==) repeat-x center bottom}
+#boards{padding-top:0;max-width:none;padding-bottom:94px;background:
+ radial-gradient(ellipse 7px 4px at 14% 40%,#55332d66 98%,transparent) 0 0/251px 157px,
+ radial-gradient(ellipse 4px 3px at 70% 20%,#ffc58b52 98%,transparent) 0 0/207px 125px,
+ radial-gradient(ellipse 12px 7px at 50% 70%,#512d2766 96%,transparent) 0 0/319px 241px,
+ linear-gradient(#92593f,#653e33)}
+#boards h2{color:#fff7d9;text-shadow:0 3px 0 #583425}
+#boards .grid{max-width:1016px;margin:auto}
+article{box-shadow:0 5px 0 #237147,0 13px 22px #49251d44}
+.empty{padding:27px 16px;line-height:1.45}
+@media(max-width:720px){
+ .hero{padding-bottom:125px}
+ .hero:after{height:117px;background-size:600px 117px}
+ .land{bottom:48px}
+ #boards{padding-bottom:58px}
+}
+</style>
+</head><body id="top">
+<header><nav><a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMTAgLTExMCAyMjAgMjMwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDI9Ii4zIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2E3ZmI0ZiIvPjxzdG9wIG9mZnNldD0iLjU0IiBzdG9wLWNvbG9yPSIjMzJkODQ0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDA5NzU1Ii8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJiIiB4Mj0iLjMiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNWNlYTM1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDA4MjRiIi8+PC9saW5lYXJHcmFkaWVudD4KPGcgaWQ9ImxlYWYiPgo8cGF0aCBmaWxsPSJ1cmwoI2EpIiBkPSJNMCAtNEMtMTkgLTEzIC01MCAtNDIgLTQ4IC02N0MtNDcgLTk2IC0xNiAtMTA3IDAgLTg2QzE2IC0xMDcgNDcgLTk2IDQ4IC02N0M1MCAtNDIgMTkgLTEzIDAgLTQiLz4KPHBhdGggZmlsbD0idXJsKCNiKSIgZD0iTTAgLTRRLTQgLTQ2IDAgLTg2QzE2IC0xMDcgNDcgLTk2IDQ4IC02N0M1MCAtNDIgMTkgLTEzIDAgLTQiLz4KPHBhdGggZD0iTS0zOSAtNjhRLTM2IC04OSAtMTggLTg3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMGZmYWIiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuOCIvPgo8L2c+PC9kZWZzPgo8cGF0aCBkPSJNMCAwUTE1IDc4IC00NSAxMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA1OGQ0MiIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKC0zMikiPjx1c2UgaHJlZj0iI2xlYWYiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InJvdGF0ZSg5MCkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InJvdGF0ZSgxODApIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSIvPjwvZz4KPC9zdmc+Cg==" alt=""><span>Luck</span>Test</a>
+<a href="#boards" class="link">Рейтинги</a><button class="link" id="rules">Как играть</button>
+<button id="settings" title="Настройки" aria-label="Настройки"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h4m4 0h8M4 12h10m4 0h2M4 18h2m4 0h10"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></button>
+<button id="account">Войти</button></nav></header>
+<main>
+<section class="hero">
+<div class="land" aria-hidden="true"><div class="cloud"></div><div class="cloud right"></div>
+<svg viewBox="0 0 1440 260" preserveAspectRatio="none">
+<path fill="#d2f3c0" d="M0 26 Q180 16 450 175 T1030 150 Q1250 9 1440 38 V260H0Z"/>
+<path fill="#b3ebaa" d="M0 108 Q180 85 510 222 Q1000 288 1440 93 V260H0Z"/>
+<path fill="#8edd96" d="M0 155 Q200 150 460 260H0M1440 145 Q1280 133 980 260H1440"/>
+</svg><i></i><i></i><i></i><i></i></div>
+<h1>Проверь свою <span>удачу</span></h1>
+<p>Сколько клеверов ты соберёшь подряд?</p>
+<div class="meter"><span id="shake"><strong id="score">0</strong></span><small>Текущая серия</small></div>
+<div class="orbit"><b>✦</b><b>✦</b><b>✦</b><b>✦</b>
+<button id="play" aria-label="Нажать на клевер" disabled><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMTAgLTExMCAyMjAgMjMwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDI9Ii4zIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2E3ZmI0ZiIvPjxzdG9wIG9mZnNldD0iLjU0IiBzdG9wLWNvbG9yPSIjMzJkODQ0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDA5NzU1Ii8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJiIiB4Mj0iLjMiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNWNlYTM1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDA4MjRiIi8+PC9saW5lYXJHcmFkaWVudD4KPGcgaWQ9ImxlYWYiPgo8cGF0aCBmaWxsPSJ1cmwoI2EpIiBkPSJNMCAtNEMtMTkgLTEzIC01MCAtNDIgLTQ4IC02N0MtNDcgLTk2IC0xNiAtMTA3IDAgLTg2QzE2IC0xMDcgNDcgLTk2IDQ4IC02N0M1MCAtNDIgMTkgLTEzIDAgLTQiLz4KPHBhdGggZmlsbD0idXJsKCNiKSIgZD0iTTAgLTRRLTQgLTQ2IDAgLTg2QzE2IC0xMDcgNDcgLTk2IDQ4IC02N0M1MCAtNDIgMTkgLTEzIDAgLTQiLz4KPHBhdGggZD0iTS0zOSAtNjhRLTM2IC04OSAtMTggLTg3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMGZmYWIiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuOCIvPgo8L2c+PC9kZWZzPgo8cGF0aCBkPSJNMCAwUTE1IDc4IC00NSAxMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA1OGQ0MiIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKC0zMikiPjx1c2UgaHJlZj0iI2xlYWYiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InJvdGF0ZSg5MCkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InJvdGF0ZSgxODApIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSIvPjwvZz4KPC9zdmc+Cg==" alt=""></button></div>
+<div id="status" role="status">Нажми на клевер</div>
+<div class="odds"><span>50% <em>+1 клевер</em></span><span>50% <em>сброс серии</em></span></div>
+</section>
+<section id="boards"><h2>Рейтинги</h2>
+<div class="grid">
+<article><h3><span>⚑</span> Первая попытка</h3><div id="debut"></div></article>
+<article><h3><span>★</span> Лучший результат</h3><div id="best"></div></article>
+</div></section>
+</main>
+<dialog id="modal"><button id="close" aria-label="Закрыть">×</button>
+<section id="prefs" hidden><h2>Настройки</h2>
+<label for="language">Язык</label><select id="language"><option value="ru">Русский</option><option value="en">English</option></select>
+<label for="volume">Громкость<output id="level" for="volume">45%</output></label>
+<input id="volume" type="range" min="0" max="100" step="1" value="45">
+<button id="done">Готово</button></section>
+<section id="info" hidden><h2>Как играть</h2>
+<p id="intro">Войди или создай аккаунт. Нажми на клевер. Каждый раз шанс получить один клевер равен 50%. В остальных случаях серия обнуляется.</p>
+<p><strong>Первая попытка</strong> заканчивается при первом сбросе. Даже ноль остаётся в этом рейтинге навсегда.</p>
+<p><strong>Лучший результат</strong> обновляется сразу, как только ты превысишь рекорд. Новая серия начинается со следующего нажатия.</p>
+<p>В каждом топе видно до 100 игроков. При равном счёте место общее. Своё место всегда можно посмотреть в профиле.</p></section>
+<form id="auth" hidden><h2 id="title"></h2>
+<label>Никнейм<input name="nick" autocomplete="username" minlength="3" maxlength="20" required placeholder="Например, Clover"></label>
+<label>Пароль<input name="password" type="password" minlength="8" maxlength="128" required placeholder="От 8 символов"></label>
+<small id="note">Ник виден в рейтингах. Сохрани пароль, восстановить его пока нельзя.</small>
+<div id="error" role="alert"></div><button id="submit"></button><button type="button" class="link" id="toggle"></button></form>
+<section id="profile" hidden><small>Мой профиль</small><h2 id="name"></h2><div id="stats"></div><button id="logout">Выйти из аккаунта</button></section>
+</dialog><script>const $=id=>document.getElementById(id)
+let data={},signup=true,busy=false
+const titles={debut:'Первая попытка',best:'Лучший результат'}
+
+const offline=location.protocol==='file:'
+let guest={nick:'Гость',streak:0,debut:null,best:null}
+function localGame(path){
+  const result={}
+  if(path==='play'){
+    const win=crypto.getRandomValues(new Uint8Array(1))[0]<128
+    Object.assign(result,{win,previous:guest.streak,first:guest.debut===null})
+    if(!win && result.first)guest.debut=guest.streak
+    guest.streak=win?guest.streak+1:0
+    guest.best=Math.max(guest.streak,guest.best??0)
+  }
+  for(const key of ['debut','best']){
+    const ranked=guest[key]!=null
+    result[key]=ranked?[{nick:guest.nick,score:guest[key],place:1}]:[]
+    guest[key+'_rank']=ranked?1:null
+  }
+  return {...result,me:{...guest}}
+}
+if(offline){
+  $('logout').textContent='Закрыть профиль'
+  $('intro').textContent='Ты играешь как гость. Нажми на клевер. Шанс продолжить серию — 50%. При обновлении страницы результаты сбрасываются.'
+}
+
+async function api(path,body={}){
+  if(offline)return localGame(path)
+  const res=await fetch('/'+path,path==='state'?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(()=>{throw Error('Не удалось подключиться. Обнови страницу.')})
+  const result=await res.json().catch(()=>({error:'Не удалось подключиться. Обнови страницу.'}))
+  if(!res.ok){
+    if(res.status===401 && path==='play')render(await api('state'))
+    throw Error(result.error||'Не удалось подключиться. Обнови страницу.')
+  }
+  return result
+}
+function row(parent,place,name,score,mine){
+  const el=document.createElement('div')
+  el.className='row'+(mine?' mine':'')
+  for(const [tag,value] of [['small',score==null?'—':'#'+place],['span',name],['strong',score==null?'—':score+' ☘']]){
+    const cell=document.createElement(tag)
+    cell.textContent=value
+    el.append(cell)
+  }
+  parent.append(el)
+}
+function render(result){
+  data=result
+  const {me}=data
+  updateScore(me?.streak??0)
+  $('account').textContent=me?(offline?t(me.nick):me.nick):t('Войти')
+  $('play').disabled=false
+  $('stats').replaceChildren()
+  $('name').textContent=me?(offline?t(me.nick):me.nick):''
+  for(const key in titles){
+    const board=$(key)
+    board.replaceChildren()
+    for(const entry of data[key])row(board,entry.place,offline?t(entry.nick):entry.nick,entry.score,entry.nick===me?.nick)
+    if(!data[key].length){
+      const empty=document.createElement('div')
+      empty.className='empty'
+      empty.textContent=t(key==='debut'?'Здесь появятся первые завершённые серии':'Здесь появятся рекорды игроков')
+      board.append(empty)
+    }
+    if(me)row($('stats'),me[key+'_rank'],t(titles[key]),me[key])
+  }
+}
+function show(id){
+  for(const section of ['info','auth','profile','prefs'])$(section).hidden=id!==section
+  $('modal').showModal()
+  if(id==='auth')$('auth').elements.nick.focus()
+}
+function mode(create){
+  signup=create
+  $('title').textContent=t(create?'Регистрация':'Вход')
+  $('submit').textContent=t(create?'Создать аккаунт':'Войти')
+  $('toggle').textContent=t(create?'Уже есть аккаунт? Войти':'Создать аккаунт')
+  $('note').hidden=!create
+  $('error').textContent=''
+  $('auth').elements.password.autocomplete=create?'new-password':'current-password'
+}
+function login(create){
+  $('auth').reset()
+  mode(create)
+  show('auth')
+}
+$('toggle').onclick=()=>mode(!signup)
+$('close').onclick=()=>$('modal').close()
+$('rules').onclick=()=>show('info')
+$('account').onclick=()=>data.me?show('profile'):login(false)
+$('auth').onsubmit=async e=>{
+  e.preventDefault()
+  $('submit').disabled=true
+  try{
+    render(await api(signup?'signup':'login',Object.fromEntries(new FormData(e.target))))
+    e.target.reset()
+    $('modal').close()
+    statusMessage('Нажми на клевер')
+  }catch(err){$('error').textContent=t(err.message)}
+  finally{$('submit').disabled=false}
+}
+$('logout').onclick=async()=>{
+  if(offline){$('modal').close();return}
+  try{
+    render(await api('logout'))
+    $('modal').close()
+    statusMessage('Нажми на клевер')
+  }catch{alert(t('Не удалось выйти. Проверь соединение.'))}
+}
+$('play').onclick=async()=>{
+  if(!data.me)return login(true)
+  if(busy)return
+  busy=true
+  enableAudio()
+  $('play').classList.add('pressed')
+  try{
+    const result=await api('play')
+    render(result)
+    feedback(result.win,result.me.streak)
+  }catch(err){statusMessage(err.message)}
+  finally{
+    $('play').classList.remove('pressed')
+    setTimeout(()=>busy=false,320)
+  }
+}
+async function refresh(){
+  if(busy||$('modal').open)return
+  const before=data
+  try{
+    const updated=await api('state')
+    if(!busy&&before===data&&!$('modal').open)render(updated)
+  }catch{if(!data.best)statusMessage('Не удалось подключиться. Обнови страницу.')}
+}
+let lang='ru', volume=45, soundContext, master
+try{
+  if(localStorage.getItem('luck.lang')==='en')lang='en'
+  const saved=localStorage.getItem('luck.volume')
+  if(saved!==null && Number(saved)>=0 && Number(saved)<=100)volume=Number(saved)
+}catch{}
+function saveSetting(key,value){
+  try{localStorage.setItem('luck.'+key,String(value))}catch{}
+}
+function enableAudio(){
+  if(!volume)return
+  try{
+    if(!soundContext){
+      soundContext=new (window.AudioContext||window.webkitAudioContext)()
+      master=soundContext.createGain()
+      master.gain.value=volume/100
+      master.connect(soundContext.destination)
+    }
+    if(soundContext.state==='suspended')soundContext.resume().catch(()=>{})
+  }catch{}
+}
+function chime(win){
+  if(!volume||!master)return
+  try{
+    const ctx=soundContext
+    function tone(freq,end,delay,duration,strength){
+      const o=ctx.createOscillator(), gain=ctx.createGain(), start=ctx.currentTime+delay
+      o.type='sine'
+      o.frequency.setValueAtTime(freq,start)
+      o.frequency.exponentialRampToValueAtTime(end,start+duration)
+      gain.gain.setValueAtTime(0,start)
+      gain.gain.linearRampToValueAtTime(strength,start+.012)
+      gain.gain.exponentialRampToValueAtTime(.0001,start+duration)
+      o.connect(gain).connect(master)
+      o.start(start)
+      o.stop(start+duration+.01)
+    }
+    if(win){
+      tone(659,659,0,.24,.25)
+      tone(988,988,.075,.32,.19)
+    }else{
+      tone(392,294,0,.2,.26)
+      tone(294,147,.105,.36,.28)
+    }
+  }catch{}
+}
+function setVolume(){
+  volume=Number($('volume').value)
+  $('level').textContent=volume+'%'
+  if(master)master.gain.setTargetAtTime(volume/100,soundContext.currentTime,.01)
+  saveSetting('volume',volume)
+}
+$('volume').value=volume
+$('level').textContent=volume+'%'
+$('volume').oninput=setVolume
+$('volume').onchange=()=>{setVolume();enableAudio();chime(true)}
+$('settings').onclick=()=>show('prefs')
+$('done').onclick=()=>$('modal').close()
+function updateScore(n){
+  $('score').textContent=n
+  $('shake').style.setProperty('--j',(n<5?0:1.2+5.8*(1-Math.exp(-(n-5)/7)))+'px')
+  $('shake').classList.toggle('active',n>=5)
+}
+function feedback(win,n){
+  const digit=$('score')
+  digit.classList.remove('pop','lost')
+  digit.style.setProperty('--peak',1.12+.40*(1-Math.exp(-n/6)))
+  void digit.offsetWidth
+  digit.classList.add(win?'pop':'lost')
+  chime(win)
+  statusMessage(win?'+1 клевер!':'Не повезло!')
+}
+const english={
+'LuckTest — Проверь свою удачу':'LuckTest — Test your luck',
+'Рейтинги':'Leaderboards','Как играть':'How to play','Войти':'Sign in',
+'Настройки':'Settings','Громкость':'Volume','Язык':'Language','Готово':'Done',
+'Проверь свою':'Test your','удачу':'luck',
+'Сколько клеверов ты соберёшь подряд?':'How many clovers can you collect in a row?',
+'Текущая серия':'Current streak','Нажми на клевер':'Tap the clover',
+'Нажать на клевер':'Tap the clover','+1 клевер':'+1 clover','сброс серии':'streak reset',
+'Первая попытка':'First attempt','Лучший результат':'Personal best',
+'Закрыть':'Close','Закрыть профиль':'Close profile','Выйти из аккаунта':'Sign out',
+'Мой профиль':'My profile','Гость':'Guest',
+'Ты играешь как гость. Нажми на клевер. Шанс продолжить серию — 50%. При обновлении страницы результаты сбрасываются.':'You’re playing as a guest. Tap the clover for a 50% chance to extend your streak. Refreshing the page clears your scores.',
+'Войди или создай аккаунт. Нажми на клевер. Каждый раз шанс получить один клевер равен 50%. В остальных случаях серия обнуляется.':'Sign in or create an account. Each tap gives you a 50% chance to collect one clover. Otherwise, your streak resets.',
+'заканчивается при первом сбросе. Даже ноль остаётся в этом рейтинге навсегда.':'ends at the first reset. Even a score of zero stays on this board permanently.',
+'обновляется сразу, как только ты превысишь рекорд. Новая серия начинается со следующего нажатия.':'updates as soon as you beat your record. Tap again after a reset to start a new streak.',
+'В каждом топе видно до 100 игроков. При равном счёте место общее. Своё место всегда можно посмотреть в профиле.':'Each leaderboard shows up to 100 players. Tied scores share the same rank. Check your profile for your rank at any time.',
+'Регистрация':'Sign up','Вход':'Sign in','Создать аккаунт':'Create account',
+'Уже есть аккаунт? Войти':'Already registered? Sign in','Никнейм':'Nickname','Пароль':'Password',
+'Ник виден в рейтингах. Сохрани пароль, восстановить его пока нельзя.':'Your nickname is public. Save your password. Password recovery is unavailable.',
+'Например, Clover':'For example, Clover','От 8 символов':'At least 8 characters',
+'Здесь появятся первые завершённые серии':'First attempts will appear here',
+'Здесь появятся рекорды игроков':'Personal bests will appear here',
+'+1 клевер!':'+1 clover!','Не повезло!':'No luck!',
+'Не удалось выйти. Проверь соединение.':'Could not sign out. Check your connection.',
+'Не удалось подключиться. Обнови страницу.':'Could not connect. Refresh the page.',
+'Недопустимый запрос':'Invalid request','Слишком длинные данные':'Request too large',
+'Попробуй через минуту':'Try again in a minute',
+'Ник от 3 до 20 символов. Используй буквы, цифры и _':'Use 3–20 letters, digits or underscores for your nickname.',
+'Пароль от 8 до 128 символов':'Use 8–128 characters for your password.',
+'Этот ник занят':'This nickname is taken','Неверный ник или пароль':'Incorrect nickname or password',
+'Войди снова':'Please sign in again','Подожди мгновение':'Please wait a moment',
+'Серия изменилась в другой вкладке. Обнови страницу.':'Your streak changed in another tab. Refresh the page.'
+}
+function t(value){return lang==='en' && Object.hasOwn(english,value)?english[value]:value}
+let lastMessage='Нажми на клевер'
+function statusMessage(value){
+  lastMessage=value
+  $('status').textContent=t(value)
+}
+const staticText=[]
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
+while(walker.nextNode()){
+  const node=walker.currentNode, raw=node.nodeValue, key=raw.trim()
+  if(Object.hasOwn(english,key))staticText.push(()=>node.nodeValue=raw.replace(key,t(key)))
+}
+for(const attr of ['aria-label','placeholder','title']){
+  for(const el of document.querySelectorAll('['+attr+']')){
+    const ru=el.getAttribute(attr)
+    staticText.push(()=>el.setAttribute(attr,t(ru)))
+  }
+}
+function translate(){
+  document.documentElement.lang=lang
+  document.title=t('LuckTest — Проверь свою удачу')
+  $('language').value=lang
+  for(const apply of staticText)apply()
+  if(data.best)render(data)
+  else $('account').textContent=t('Войти')
+  statusMessage(lastMessage)
+  mode(signup)
+}
+$('language').onchange=()=>{
+  lang=$('language').value
+  saveSetting('lang',lang)
+  translate()
+}
+translate()
+
+refresh()
+if(!offline)setInterval(()=>{if(!document.hidden)refresh()},20000)
+</script></body></html>
+
+import os, re, secrets, sqlite3, hashlib, time
+from pathlib import Path
+from contextlib import contextmanager, asynccontextmanager
+from threading import Lock, BoundedSemaphore
+from fastapi import FastAPI, Request, HTTPException, Response
+from fastapi.responses import FileResponse, JSONResponse
+
+URL = os.getenv('DATABASE_URL')
+RENDER = bool(os.getenv('RENDER'))
+if RENDER and not URL:
+    raise RuntimeError('Подключите DATABASE_URL')
+if URL:
+    import psycopg
+    from psycopg.rows import dict_row
+
+@contextmanager
+def database():
+    if URL:
+        db = psycopg.connect(URL, row_factory=dict_row, connect_timeout=10)
+    else:
+        db = sqlite3.connect('local.sqlite')
+        db.row_factory = sqlite3.Row
+    def sql(text, *values):
+        return db.execute(text.replace('?', '%s') if URL else text, values)
+    try:
+        with db:
+            yield sql
+    finally:
+        db.close()
+
+@asynccontextmanager
+async def startup(app):
+    with database() as sql:
+        sql('''CREATE TABLE IF NOT EXISTS players(
+            handle TEXT PRIMARY KEY, nick TEXT NOT NULL, salt TEXT NOT NULL, digest TEXT NOT NULL,
+            streak INTEGER DEFAULT 0, debut INTEGER, best INTEGER, updated BIGINT DEFAULT 0)''')
+        sql('CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, handle TEXT REFERENCES players, expires BIGINT)')
+    yield
+
+app = FastAPI(lifespan=startup, docs_url=None, redoc_url=None, openapi_url=None)
+
+@app.exception_handler(HTTPException)
+async def error(request, exc):
+    return JSONResponse({'error':exc.detail}, status_code=exc.status_code)
+
+@app.middleware('http')
+async def guard(req: Request, call_next):
+    if req.method == 'POST':
+        if req.headers.get('content-type') != 'application/json' or req.headers.get('sec-fetch-site','same-origin') != 'same-origin':
+            return JSONResponse({'error':'Недопустимый запрос'},403)
+        if not req.headers.get('content-length','').isdigit() or int(req.headers['content-length'])>2048:
+            return JSONResponse({'error':'Слишком длинные данные'},413)
+    response = await call_next(req)
+    response.headers['Cache-Control']='no-store'
+    response.headers['X-Frame-Options']='DENY'
+    return response
+
+@app.get('/')
+def home():
+    return FileResponse(Path(__file__).with_name('LuckTest.html'), media_type='text/html')
+
+def token(value):
+    return hashlib.sha256(value.encode()).hexdigest()
+
+def current(req, sql):
+    row=sql('SELECT handle FROM sessions WHERE token=? AND expires>?',token(req.cookies.get('luck','')),int(time.time())).fetchone()
+    return row['handle'] if row else None
+
+def state(sql,handle):
+    ranked='''WITH ranked AS (SELECT nick,handle,streak,debut,best,
+      rank() OVER(ORDER BY debut DESC NULLS LAST) AS debut_rank,
+      rank() OVER(ORDER BY best DESC NULLS LAST) AS best_rank FROM players) '''
+    me=sql(ranked+'SELECT * FROM ranked WHERE handle=?',handle).fetchone() if handle else None
+    data={'me':dict(me) if me else None}
+    for key in ('debut','best'):
+        data[key]=[dict(r) for r in sql(ranked+f'''SELECT nick,{key} AS score,{key}_rank AS place
+          FROM ranked WHERE {key} IS NOT NULL ORDER BY {key} DESC,handle LIMIT 100''')]
+    return data
+
+@app.get('/state')
+def get_state(req:Request):
+    with database() as sql:
+        return state(sql,current(req,sql))
+
+limits={}
+lock=Lock()
+slots=BoundedSemaphore(2)
+
+@app.post('/signup')
+@app.post('/login')
+def auth(req:Request, response:Response, body:dict):
+    ip=req.client.host if req.client else 'unknown'
+    now=int(time.time())
+    with lock:
+        for addr in [a for a in limits if limits[a][0]<=now]:
+            del limits[addr]
+        counter=limits.setdefault(ip,[now+60,0])
+        counter[1]+=1
+        if counter[1]>15:
+            raise HTTPException(429,'Попробуй через минуту')
+    nick, password=body.get('nick'),body.get('password')
+    if not isinstance(nick,str) or not re.fullmatch('[A-Za-zА-Яа-яЁё0-9_]{3,20}',nick.strip()):
+        raise HTTPException(400,'Ник от 3 до 20 символов. Используй буквы, цифры и _')
+    if not isinstance(password,str) or not 8<=len(password)<=128:
+        raise HTTPException(400,'Пароль от 8 до 128 символов')
+    nick=nick.strip()
+    handle=nick.lower()
+    with slots, database() as sql:
+        user=sql('SELECT salt,digest FROM players WHERE handle=?',handle).fetchone()
+        salt=user['salt'] if user else secrets.token_hex(16)
+        digest=hashlib.scrypt(password.encode(),salt=bytes.fromhex(salt),n=32768,r=8,p=3,maxmem=67108864).hex()
+        if req.url.path=='/signup':
+            if not sql('INSERT INTO players(handle,nick,salt,digest) VALUES(?,?,?,?) ON CONFLICT DO NOTHING RETURNING nick',handle,nick,salt,digest).fetchone():
+                raise HTTPException(409,'Этот ник занят')
+        elif not user or not secrets.compare_digest(user['digest'],digest):
+            raise HTTPException(401,'Неверный ник или пароль')
+        key=secrets.token_hex(32)
+        sql('DELETE FROM sessions WHERE expires<=? OR token=?',now,token(req.cookies.get('luck','')))
+        sql('INSERT INTO sessions VALUES(?,?,?)',token(key),handle,now+2592000)
+        response.set_cookie('luck',key,max_age=2592000,httponly=True,secure=RENDER,samesite='lax')
+        return state(sql,handle)
+
+@app.post('/logout')
+def logout(req:Request,response:Response):
+    with database() as sql:
+        sql('DELETE FROM sessions WHERE token=?',token(req.cookies.get('luck','')))
+        response.delete_cookie('luck')
+        return state(sql,None)
+
+@app.post('/play')
+def play(req:Request):
+    with database() as sql:
+        handle=current(req,sql)
+        if not handle:
+            raise HTTPException(401,'Войди снова')
+        old=sql('SELECT streak,debut,best,updated FROM players WHERE handle=?',handle).fetchone()
+        now=time.time_ns()//1000000
+        if now-old['updated']<300:
+            raise HTTPException(429,'Подожди мгновение')
+        win=bool(secrets.randbelow(2))
+        streak=old['streak']+1 if win else 0
+        first=old['debut'] is None
+        debut=old['streak'] if first and not win else old['debut']
+        best=max(streak,old['best'] or 0)
+        if not sql('UPDATE players SET streak=?,debut=?,best=?,updated=? WHERE handle=? AND updated=? RETURNING nick',
+                   streak,debut,best,now,handle,old['updated']).fetchone():
+            raise HTTPException(409,'Серия изменилась в другой вкладке. Обнови страницу.')
+        return dict(state(sql,handle),win=win,previous=old['streak'],first=first)
+
+services:
+  - type: web
+    name: lucktest
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: lucktest-db
+          property: connectionString
+databases:
+  - name: lucktest-db
+    plan: free
+    ipAllowList: []
+
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+psycopg[binary]>=3.2,<4
+
+LuckTest | Сначала открой LuckTest.html
+
+1. Посмотреть на своём компьютере
+
+Если видишь кнопку «Извлечь всё», нажми её и выбери «Извлечь».
+Открой получившуюся папку. Старый архив с server.js не понадобится.
+Дважды нажми на LuckTest.html. Windows может показывать имя просто LuckTest.
+Если запустился редактор, нажми на файл правой кнопкой мыши, затем выбери
+«Открыть с помощью» → Microsoft Edge, Google Chrome или Firefox.
+Можно также открыть браузер, нажать Ctrl+O и выбрать LuckTest.html.
+
+Ничего устанавливать не нужно. Интернет тоже не нужен.
+Нажми на клевер. В локальном файле ты играешь как гость.
+Нажми «Гость» вверху справа для просмотра профиля.
+Прокрути страницу вниз, чтобы посмотреть обе таблицы.
+Здесь видны только твои результаты. Обновление страницы их сбрасывает.
+Открывай файл обычным двойным щелчком. Live Server здесь не подходит.
+
+Кнопка с ползунками рядом с профилем открывает настройки. Выбери язык
+и громкость. На 0% звук отключается. Браузер запомнит выбор, если разрешено
+локальное хранение. Если анимация отсутствует, проверь системную настройку
+уменьшения движения. Она отключает пульсацию и тряску.
+
+Если на Render уже опубликована предыдущая версия на Python из предыдущего архива,
+достаточно заменить LuckTest.html в том же репозитории и сохранить изменения.
+Сохрани прежнюю базу и сервис. При отключённом автодеплое запусти Manual Deploy
+в существующем сервисе.
+
+2. Выложить сайт с настоящими аккаунтами
+
+Этот раздел можно пропустить, если пока оцениваешь дизайн.
+Файлы уже готовы. Node.js, Python, VS Code и терминал на компьютере не нужны.
+
+А. Создай репозиторий
+• Открой https://github.com/new и войди в GitHub.
+• В поле Repository name напиши lucktest-web. Можно выбрать Private.
+• Оставь README выключенным. Нажми Create repository.
+• На странице пустого репозитория нажми uploading an existing file.
+  В непустом репозитории это Add file → Upload files.
+• Из распакованной папки перетащи в окно загрузки четыре файла вместе
+  LuckTest.html
+  main.py
+  render.yaml
+  requirements.txt
+• Нажми Commit changes. Проверь, что сразу после открытия репозитория
+  видны все четыре имени. Если видна только папка, файлы лежат слишком глубоко.
+  Сохрани заглавные буквы в LuckTest.html. Не загружай ZIP и старый проект.
+
+Б. Подключи Render
+• Открой https://dashboard.render.com/ и войди.
+• Нажми New → Blueprint. Подключи GitHub, выбери репозиторий lucktest-web.
+• Если появится запрос доступа, можно выбрать только этот репозиторий.
+• В поле имени Blueprint введи lucktest. Выбери ветку с загруженными файлами.
+  Путь к конфигурации — render.yaml. Команды запуска уже внутри.
+• Проверь, что Render предлагает веб-сервис lucktest и базу lucktest-db.
+  Для обоих указан план Free. Если видишь стоимость, остановись и проверь тариф.
+  Бесплатная база действует 30 дней. Для долгого хранения заранее перенеси
+  данные или смени тариф. Условия https://render.com/docs/free
+• Подтверди создание Blueprint. Дождись статуса Live у веб-сервиса.
+• Открой именно веб-сервис lucktest и нажми его ссылку с окончанием
+  .onrender.com. Это адрес для друзей. Первый запуск может занять время.
+
+В. Проверь сайт
+Вместо «Гость» будет кнопка «Войти». Нажми клевер, придумай ник и отдельный
+пароль от 8 символов. Сохрани пароль, восстановления пока нет.
+При первом сбросе фиксируется первая серия, даже если результат 0.
+Рекорд обновляется сразу. Нажми на свой ник, чтобы увидеть места в топах.
+Выйди из профиля и войди снова. На сайте результаты сохраняются в общей базе.
+Локальные данные туда не переносятся.
+
+Если во время публикации возникнет ошибка, открой сервис → Logs.
+Скопируй текст ошибки, скрыв пароли, ключи и адрес подключения к базе.
