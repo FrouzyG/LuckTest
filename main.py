@@ -34,6 +34,18 @@ async def startup(app):
         sql('''CREATE TABLE IF NOT EXISTS players(
             handle TEXT PRIMARY KEY, nick TEXT NOT NULL, salt TEXT NOT NULL, digest TEXT NOT NULL,
             streak INTEGER DEFAULT 0, debut INTEGER, best INTEGER, updated BIGINT DEFAULT 0)''')
+        # Migrate existing accounts once. A null marker denotes an unmigrated row.
+        if not URL:
+            sql('BEGIN IMMEDIATE')
+            columns={r['name'] for r in sql('PRAGMA table_info(players)')}
+        for field in ('completed INTEGER NOT NULL DEFAULT 0','best_attempt INTEGER','legacy INTEGER'):
+            if URL:
+                sql('ALTER TABLE players ADD COLUMN IF NOT EXISTS '+field)
+            elif field.split()[0] not in columns:
+                sql('ALTER TABLE players ADD COLUMN '+field)
+        sql('''UPDATE players SET legacy=CASE WHEN debut IS NULL THEN 0 ELSE 1 END,
+               best_attempt=CASE WHEN best IS NOT NULL AND (debut IS NULL OR best=debut) THEN 1 END
+               WHERE legacy IS NULL''')
         sql('CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, handle TEXT REFERENCES players, expires BIGINT)')
     yield
 
@@ -67,13 +79,15 @@ def current(req, sql):
     return row['handle'] if row else None
 
 def state(sql,handle):
-    ranked='''WITH ranked AS (SELECT nick,handle,streak,debut,best,
+    ranked='''WITH ranked AS (SELECT nick,handle,streak,debut,best,completed,best_attempt,legacy,
+      CASE WHEN legacy=1 AND best>debut THEN 1 ELSE 0 END AS since_update,
       rank() OVER(ORDER BY debut DESC NULLS LAST) AS debut_rank,
       rank() OVER(ORDER BY best DESC NULLS LAST) AS best_rank FROM players) '''
     me=sql(ranked+'SELECT * FROM ranked WHERE handle=?',handle).fetchone() if handle else None
     data={'me':dict(me) if me else None}
     for key in ('debut','best'):
-        data[key]=[dict(r) for r in sql(ranked+f'''SELECT nick,{key} AS score,{key}_rank AS place
+        extra=',best_attempt,since_update' if key=='best' else ''
+        data[key]=[dict(r) for r in sql(ranked+f'''SELECT nick,{key} AS score,{key}_rank AS place{extra}
           FROM ranked WHERE {key} IS NOT NULL ORDER BY {key} DESC,handle LIMIT 100''')]
     return data
 
@@ -110,7 +124,7 @@ def auth(req:Request, response:Response, body:dict):
         salt=user['salt'] if user else secrets.token_hex(16)
         digest=hashlib.scrypt(password.encode(),salt=bytes.fromhex(salt),n=32768,r=8,p=3,maxmem=67108864).hex()
         if req.url.path=='/signup':
-            if not sql('INSERT INTO players(handle,nick,salt,digest) VALUES(?,?,?,?) ON CONFLICT DO NOTHING RETURNING nick',handle,nick,salt,digest).fetchone():
+            if not sql('INSERT INTO players(handle,nick,salt,digest,legacy) VALUES(?,?,?,?,0) ON CONFLICT DO NOTHING RETURNING nick',handle,nick,salt,digest).fetchone():
                 raise HTTPException(409,'Этот ник занят')
         elif not user or not secrets.compare_digest(user['digest'],digest):
             raise HTTPException(401,'Неверный ник или пароль')
@@ -133,7 +147,7 @@ def play(req:Request):
         handle=current(req,sql)
         if not handle:
             raise HTTPException(401,'Войди снова')
-        old=sql('SELECT streak,debut,best,updated FROM players WHERE handle=?',handle).fetchone()
+        old=sql('SELECT streak,debut,best,updated,completed,best_attempt FROM players WHERE handle=?',handle).fetchone()
         now=time.time_ns()//1000000
         if now-old['updated']<300:
             raise HTTPException(429,'Подожди мгновение')
@@ -142,7 +156,10 @@ def play(req:Request):
         first=old['debut'] is None
         debut=old['streak'] if first and not win else old['debut']
         best=max(streak,old['best'] or 0)
-        if not sql('UPDATE players SET streak=?,debut=?,best=?,updated=? WHERE handle=? AND updated=? RETURNING nick',
-                   streak,debut,best,now,handle,old['updated']).fetchone():
+        attempt=old['completed']+1
+        completed=old['completed'] if win else attempt
+        best_attempt=attempt if old['best'] is None or best>old['best'] else old['best_attempt']
+        if not sql('UPDATE players SET streak=?,debut=?,best=?,completed=?,best_attempt=?,updated=? WHERE handle=? AND updated=? RETURNING nick',
+                   streak,debut,best,completed,best_attempt,now,handle,old['updated']).fetchone():
             raise HTTPException(409,'Серия изменилась в другой вкладке. Обнови страницу.')
         return dict(state(sql,handle),win=win,previous=old['streak'],first=first)
