@@ -35,7 +35,7 @@ small{font-size:14px;color:#526e60}
 .orbit{display:grid;place-items:center;position:relative;width:240px;height:240px;margin:17px auto 23px;border-radius:50%}
 #play,#play img{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #play:focus:not(:focus-visible){outline:none}
-#play{width:208px;height:208px;border-radius:50%;border:5px solid white;padding:21px;background:linear-gradient(155deg,#fff,#eaffc7);box-shadow:0 8px #61c977,0 11px #13965c,0 20px 30px #218f4633,inset 0 0 0 2px #c7efa6;transition:transform .16s;touch-action:manipulation}
+#play{width:208px;height:208px;border-radius:50%;border:5px solid white;padding:21px;background:linear-gradient(155deg,#fff,#eaffc7);box-shadow:0 8px #61c977,0 11px #13965c,0 20px 30px #218f4633,inset 0 0 0 2px #c7efa6;transition:transform .07s;touch-action:manipulation}
 #play img{width:100%;filter:drop-shadow(0 6px 2px #00793533);pointer-events:none}
 #play:hover{transform:translateY(-3px);filter:none}
 #play:active,#play.pressed{transform:translateY(6px) scale(.96)}
@@ -110,7 +110,7 @@ article .mine{background:#d7f9dd;box-shadow:inset 4px 0 #0ca458}
   68%{transform:translate(calc(var(--j)*-1),calc(var(--j)*-.6))}
   86%{transform:translate(calc(var(--j)*.6),0)}
 }
-#score.pop{animation:pop .3s ease-out}
+#score.pop{animation:pop .2s ease-out}
 @keyframes pop{0%,100%{transform:scale(1)}38%{transform:scale(var(--peak));color:#0aab54}}
 #score.lost{animation:lost .48s ease-out}
 @keyframes lost{0%,18%{color:#e93238}100%{color:var(--ink)}}
@@ -147,7 +147,7 @@ article{box-shadow:0 5px 0 #237147,0 13px 22px #49251d44}
 </style>
 </head><body id="top">
 <header><nav><a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMTAgLTExMCAyMjAgMjMwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDI9Ii4zIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2E3ZmI0ZiIvPjxzdG9wIG9mZnNldD0iLjU0IiBzdG9wLWNvbG9yPSIjMzJkODQ0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDA5NzU1Ii8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJiIiB4Mj0iLjMiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNWNlYTM1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDA4MjRiIi8+PC9saW5lYXJHcmFkaWVudD4KPGcgaWQ9ImxlYWYiPgo8cGF0aCBmaWxsPSJ1cmwoI2EpIiBkPSJNMCAtNEMtMTkgLTEzIC01MCAtNDIgLTQ4IC02N0MtNDcgLTk2IC0xNiAtMTA3IDAgLTg2QzE2IC0xMDcgNDcgLTk2IDQ4IC02N0M1MCAtNDIgMTkgLTEzIDAgLTQiLz4KPHBhdGggZmlsbD0idXJsKCNiKSIgZD0iTTAgLTRRLTQgLTQ2IDAgLTg2QzE2IC0xMDcgNDcgLTk2IDQ4IC02N0M1MCAtNDIgMTkgLTEzIDAgLTQiLz4KPHBhdGggZD0iTS0zOSAtNjhRLTM2IC04OSAtMTggLTg3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMGZmYWIiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuOCIvPgo8L2c+PC9kZWZzPgo8cGF0aCBkPSJNMCAwUTE1IDc4IC00NSAxMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA1OGQ0MiIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKC0zMikiPjx1c2UgaHJlZj0iI2xlYWYiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InJvdGF0ZSg5MCkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InJvdGF0ZSgxODApIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSIvPjwvZz4KPC9zdmc+Cg==" alt=""><span>Luck</span>Test</a>
-<a href="#boards" class="link">Рейтинги</a><button class="link" id="rules">Как играть</button>
+<a href="#boards" class="link">Рейтинг</a><button class="link" id="rules">Как играть</button>
 <button id="settings" title="Настройки" aria-label="Настройки"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h4m4 0h8M4 12h10m4 0h2M4 18h2m4 0h10"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></button>
 <button id="account">Войти</button></nav></header>
 <main>
@@ -166,7 +166,7 @@ article{box-shadow:0 5px 0 #237147,0 13px 22px #49251d44}
 <div id="status" role="status">Нажми на клевер</div>
 <div class="odds"><span>50% <em>+1 клевер</em></span><span>50% <em>сброс серии</em></span></div>
 </section>
-<section id="boards"><h2>Рейтинги</h2>
+<section id="boards"><h2>Рейтинг</h2>
 <div class="grid">
 <article><h3><span>⚑</span> Первая попытка</h3><div id="debut"></div></article>
 <article><h3><span>★</span> Лучший результат</h3><div id="best"></div></article>
@@ -187,7 +187,7 @@ article{box-shadow:0 5px 0 #237147,0 13px 22px #49251d44}
 <form id="auth" hidden><h2 id="title"></h2>
 <label>Никнейм<input name="nick" autocomplete="username" minlength="3" maxlength="20" required placeholder="Например, Clover"></label>
 <label>Пароль<input name="password" type="password" minlength="8" maxlength="128" required placeholder="От 8 символов"></label>
-<small id="note">Ник виден в рейтингах. Сохрани пароль, восстановить его пока нельзя.</small>
+<small id="note">Ник виден в рейтинге. Сохрани пароль, восстановить его пока нельзя.</small>
 <div id="error" role="alert"></div><button id="submit"></button><button type="button" class="link" id="toggle"></button></form>
 <section id="profile" hidden><small>Мой профиль</small><h2 id="name"></h2><div id="stats"></div>
 <div id="attempts">
@@ -225,7 +225,7 @@ if(offline){
 
 async function api(path,body={}){
   if(offline)return localGame(path)
-  const res=await fetch('/'+path,path==='state'?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(()=>{throw Error('Не удалось подключиться. Обнови страницу.')})
+  const res=await fetch('/'+path+(path==='play'?'?quick=true':''),path==='state'?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(()=>{throw Error('Не удалось подключиться. Обнови страницу.')})
   const result=await res.json().catch(()=>({error:'Не удалось подключиться. Обнови страницу.'}))
   if(!res.ok){
     if(res.status===401 && path==='play')render(await api('state'))
@@ -252,7 +252,7 @@ function row(parent,place,name,score,mine,entry){
   }
   parent.append(el)
 }
-function render(result){
+function render(result,profileOnly=false){
   data=result
   const {me}=data
   updateScore(me?.streak??0)
@@ -265,6 +265,8 @@ function render(result){
   $('history').hidden=!(me?.legacy && me.best_attempt==null)
   $('name').textContent=me?(offline?t(me.nick):me.nick):''
   for(const key in titles){
+    if(me)row($('stats'),me[key+'_rank'],t(titles[key]),me[key])
+    if(profileOnly)continue
     const board=$(key)
     board.replaceChildren()
     for(const entry of data[key])row(board,entry.place,offline?t(entry.nick):entry.nick,entry.score,entry.nick===me?.nick,key==="best"?entry:null)
@@ -274,7 +276,6 @@ function render(result){
       empty.textContent=t(key==='debut'?'Здесь появятся первые завершённые серии':'Здесь появятся рекорды игроков')
       board.append(empty)
     }
-    if(me)row($('stats'),me[key+'_rank'],t(titles[key]),me[key])
   }
 }
 function show(id){
@@ -319,28 +320,45 @@ $('logout').onclick=async()=>{
     statusMessage('Нажми на клевер')
   }catch{alert(t('Не удалось выйти. Проверь соединение.'))}
 }
+let boardTimer, nextTap=0
+function scheduleBoards(){
+  clearTimeout(boardTimer)
+  boardTimer=setTimeout(refresh,450)
+}
+$('modal').onclose=()=>{if(!offline)scheduleBoards()}
 $('play').onclick=async()=>{
   if(!data.me)return login(true)
-  if(busy)return
+  if(busy||performance.now()<nextTap)return
+  nextTap=performance.now()+110
   busy=true
+  $('logout').disabled=true
   enableAudio()
   $('play').classList.add('pressed')
   try{
     const result=await api('play')
-    render(result)
+    if(result.best){
+      render(result)
+    }else{
+      const changed=data.me.best!==result.me.best || data.me.debut!==result.me.debut
+      render({...data,me:result.me},true)
+      if(changed)scheduleBoards()
+    }
     feedback(result.win,result.me.streak)
-  }catch(err){statusMessage(err.message)}
+  }catch(err){statusMessage(err.message);if(!offline)scheduleBoards()}
   finally{
     $('play').classList.remove('pressed')
-    setTimeout(()=>busy=false,320)
+    busy=false
+    $('logout').disabled=false
   }
 }
 async function refresh(){
-  if(busy||$('modal').open)return
+  if(busy){scheduleBoards();return}
+  if($('modal').open)return
   const before=data
   try{
     const updated=await api('state')
     if(!busy&&before===data&&!$('modal').open)render(updated)
+    else if(!offline&&!$('modal').open)scheduleBoards()
   }catch{if(!data.best)statusMessage('Не удалось подключиться. Обнови страницу.')}
 }
 let lang='ru', volume=45, soundContext, master
@@ -421,7 +439,7 @@ const english={
 'Номер старого рекорда неизвестен. Он появится при новом рекорде.':'The previous record’s attempt number is unknown. Set a new record to see it.',
 'Каждый сброс завершает одну попытку. Если повторить рекорд, его номер останется прежним.':'Each reset completes one attempt. Matching your record keeps its original attempt number.',
 'LuckTest — Проверь свою удачу':'LuckTest — Test your luck',
-'Рейтинги':'Leaderboards','Как играть':'How to play','Войти':'Sign in',
+'Рейтинг':'Leaderboard','Как играть':'How to play','Войти':'Sign in',
 'Настройки':'Settings','Громкость':'Volume','Язык':'Language','Готово':'Done',
 'Проверь свою':'Test your','удачу':'luck',
 'Сколько клеверов ты соберёшь подряд?':'How many clovers can you collect in a row?',
@@ -437,7 +455,7 @@ const english={
 'В каждом топе видно до 100 игроков. При равном счёте место общее. Своё место всегда можно посмотреть в профиле.':'Each leaderboard shows up to 100 players. Tied scores share the same rank. Check your profile for your rank at any time.',
 'Регистрация':'Sign up','Вход':'Sign in','Создать аккаунт':'Create account',
 'Уже есть аккаунт? Войти':'Already registered? Sign in','Никнейм':'Nickname','Пароль':'Password',
-'Ник виден в рейтингах. Сохрани пароль, восстановить его пока нельзя.':'Your nickname is public. Save your password. Password recovery is unavailable.',
+'Ник виден в рейтинге. Сохрани пароль, восстановить его пока нельзя.':'Your nickname is public. Save your password. Password recovery is unavailable.',
 'Например, Clover':'For example, Clover','От 8 символов':'At least 8 characters',
 'Здесь появятся первые завершённые серии':'First attempts will appear here',
 'Здесь появятся рекорды игроков':'Personal bests will appear here',

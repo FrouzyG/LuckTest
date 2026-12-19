@@ -46,6 +46,8 @@ async def startup(app):
         sql('''UPDATE players SET legacy=CASE WHEN debut IS NULL THEN 0 ELSE 1 END,
                best_attempt=CASE WHEN best IS NOT NULL AND (debut IS NULL OR best=debut) THEN 1 END
                WHERE legacy IS NULL''')
+        sql('CREATE INDEX IF NOT EXISTS players_best_idx ON players(best)')
+        sql('CREATE INDEX IF NOT EXISTS players_debut_idx ON players(debut)')
         sql('CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, handle TEXT REFERENCES players, expires BIGINT)')
     yield
 
@@ -142,14 +144,17 @@ def logout(req:Request,response:Response):
         return state(sql,None)
 
 @app.post('/play')
-def play(req:Request):
+def play(req:Request, quick:bool=False):
     with database() as sql:
-        handle=current(req,sql)
-        if not handle:
+        old=sql('''SELECT p.handle,p.streak,p.debut,p.best,p.updated,p.completed,p.best_attempt
+                   FROM sessions s JOIN players p ON p.handle=s.handle
+                   WHERE s.token=? AND s.expires>?''',
+                token(req.cookies.get('luck','')),int(time.time())).fetchone()
+        if not old:
             raise HTTPException(401,'Войди снова')
-        old=sql('SELECT streak,debut,best,updated,completed,best_attempt FROM players WHERE handle=?',handle).fetchone()
+        handle=old['handle']
         now=time.time_ns()//1000000
-        if now-old['updated']<300:
+        if now-old['updated']<60:
             raise HTTPException(429,'Подожди мгновение')
         win=bool(secrets.randbelow(2))
         streak=old['streak']+1 if win else 0
@@ -162,4 +167,11 @@ def play(req:Request):
         if not sql('UPDATE players SET streak=?,debut=?,best=?,completed=?,best_attempt=?,updated=? WHERE handle=? AND updated=? RETURNING nick',
                    streak,debut,best,completed,best_attempt,now,handle,old['updated']).fetchone():
             raise HTTPException(409,'Серия изменилась в другой вкладке. Обнови страницу.')
+        if quick:
+            me=sql('''SELECT nick,handle,streak,debut,best,completed,best_attempt,legacy,
+                CASE WHEN legacy=1 AND best>debut THEN 1 ELSE 0 END AS since_update,
+                1+(SELECT count(*) FROM players WHERE debut>?) AS debut_rank,
+                1+(SELECT count(*) FROM players WHERE best>?) AS best_rank
+                FROM players WHERE handle=?''',debut,best,handle).fetchone()
+            return dict(me=dict(me),win=win,previous=old['streak'],first=first)
         return dict(state(sql,handle),win=win,previous=old['streak'],first=first)
