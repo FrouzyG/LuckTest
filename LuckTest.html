@@ -144,6 +144,9 @@ article{box-shadow:0 5px 0 #237147,0 13px 22px #49251d44}
 #attempts strong{color:#087344;font-size:22px}
 #attempts small{line-height:1.3}
 #history{display:block;line-height:1.4;margin:8px 0}
+.player-name{padding:5px 0;margin:-5px 0;text-align:left;background:none;color:#087446;border-radius:4px;overflow-wrap:anywhere;max-width:100%;text-decoration:underline;text-decoration-color:#8ecfb3;text-underline-offset:3px}
+.player-name:hover,.player-name:focus-visible{color:#05472b;text-decoration-color:currentColor}
+article .row span{min-width:0}
 </style>
 </head><body id="top">
 <header><nav><a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMTAgLTExMCAyMjAgMjMwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDI9Ii4zIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2E3ZmI0ZiIvPjxzdG9wIG9mZnNldD0iLjU0IiBzdG9wLWNvbG9yPSIjMzJkODQ0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDA5NzU1Ii8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJiIiB4Mj0iLjMiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNWNlYTM1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDA4MjRiIi8+PC9saW5lYXJHcmFkaWVudD4KPGcgaWQ9ImxlYWYiPgo8cGF0aCBmaWxsPSJ1cmwoI2EpIiBkPSJNMCAtNEMtMTkgLTEzIC01MCAtNDIgLTQ4IC02N0MtNDcgLTk2IC0xNiAtMTA3IDAgLTg2QzE2IC0xMDcgNDcgLTk2IDQ4IC02N0M1MCAtNDIgMTkgLTEzIDAgLTQiLz4KPHBhdGggZmlsbD0idXJsKCNiKSIgZD0iTTAgLTRRLTQgLTQ2IDAgLTg2QzE2IC0xMDcgNDcgLTk2IDQ4IC02N0M1MCAtNDIgMTkgLTEzIDAgLTQiLz4KPHBhdGggZD0iTS0zOSAtNjhRLTM2IC04OSAtMTggLTg3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMGZmYWIiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuOCIvPgo8L2c+PC9kZWZzPgo8cGF0aCBkPSJNMCAwUTE1IDc4IC00NSAxMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA1OGQ0MiIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKC0zMikiPjx1c2UgaHJlZj0iI2xlYWYiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InJvdGF0ZSg5MCkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InJvdGF0ZSgxODApIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSIvPjwvZz4KPC9zdmc+Cg==" alt=""><span>Luck</span>Test</a>
@@ -187,9 +190,9 @@ article{box-shadow:0 5px 0 #237147,0 13px 22px #49251d44}
 <form id="auth" hidden><h2 id="title"></h2>
 <label>Никнейм<input name="nick" autocomplete="username" minlength="3" maxlength="20" required placeholder="Например, Clover"></label>
 <label>Пароль<input name="password" type="password" minlength="8" maxlength="128" required placeholder="От 8 символов"></label>
-<small id="note">Ник виден в рейтинге. Сохрани пароль, восстановить его пока нельзя.</small>
+<small id="note">Ник и статистика попыток видны в рейтинге. Сохрани пароль, восстановить его пока нельзя.</small>
 <div id="error" role="alert"></div><button id="submit"></button><button type="button" class="link" id="toggle"></button></form>
-<section id="profile" hidden><small>Мой профиль</small><h2 id="name"></h2><div id="stats"></div>
+<section id="profile" hidden><small id="profileTitle">Мой профиль</small><h2 id="name"></h2><div id="stats"></div>
 <div id="attempts">
 <div><small>Завершено попыток</small><strong id="completed">0</strong><small id="scope" hidden>С обновления</small></div>
 <div><small>Лучшая попытка</small><strong id="recordNo">—</strong></div>
@@ -241,8 +244,17 @@ function row(parent,place,name,score,mine,entry){
   el.className='row'+(mine?' mine':'')
   for(const [tag,value] of [['small',score==null?'—':'#'+place],['span',name],['strong',score==null?'—':score+' ☘']]){
     const cell=document.createElement(tag)
-    cell.textContent=value
     if(tag==='span'&&entry){
+      const button=document.createElement('button')
+      button.type='button'
+      button.className='player-name'
+      button.textContent=name
+      button.ariaLabel=t('Открыть профиль')+' '+name
+      button.ariaHasPopup='dialog'
+      button.onclick=()=>openProfile(mine?data.me:entry,mine)
+      cell.append(button)
+    }else cell.textContent=value
+    if(tag==='span'&&entry&&parent===$('best')){
       const note=document.createElement('small')
       note.className='attempt'
       note.textContent=t('Попытка')+' '+numberLabel(entry.best_attempt)
@@ -252,12 +264,9 @@ function row(parent,place,name,score,mine,entry){
   }
   parent.append(el)
 }
-function render(result,profileOnly=false){
-  data=result
-  const {me}=data
-  updateScore(me?.streak??0)
-  $('account').textContent=me?(offline?t(me.nick):me.nick):t('Войти')
-  $('play').disabled=false
+function fillProfile(me,mine){
+  $('profileTitle').textContent=t(mine?'Мой профиль':'Профиль игрока')
+  $('logout').hidden=!mine
   $('stats').replaceChildren()
   $('completed').textContent=me?.completed??'—'
   $('recordNo').textContent=numberLabel(me?.best_attempt)
@@ -266,10 +275,24 @@ function render(result,profileOnly=false){
   $('name').textContent=me?(offline?t(me.nick):me.nick):''
   for(const key in titles){
     if(me)row($('stats'),me[key+'_rank'],t(titles[key]),me[key])
+  }
+}
+function openProfile(player,mine){
+  fillProfile(player,mine)
+  show('profile')
+}
+function render(result,profileOnly=false){
+  data=result
+  const {me}=data
+  updateScore(me?.streak??0)
+  $('account').textContent=me?(offline?t(me.nick):me.nick):t('Войти')
+  $('play').disabled=false
+  if($('modal').open&&!$('profile').hidden&&!$('logout').hidden&&me)fillProfile(me,true)
+  for(const key in titles){
     if(profileOnly)continue
     const board=$(key)
     board.replaceChildren()
-    for(const entry of data[key])row(board,entry.place,offline?t(entry.nick):entry.nick,entry.score,entry.nick===me?.nick,key==="best"?entry:null)
+    for(const entry of data[key])row(board,entry.place,offline?t(entry.nick):entry.nick,entry.score,entry.nick===me?.nick,entry)
     if(!data[key].length){
       const empty=document.createElement('div')
       empty.className='empty'
@@ -300,7 +323,7 @@ function login(create){
 $('toggle').onclick=()=>mode(!signup)
 $('close').onclick=()=>$('modal').close()
 $('rules').onclick=()=>show('info')
-$('account').onclick=()=>data.me?show('profile'):login(false)
+$('account').onclick=()=>data.me?openProfile(data.me,true):login(false)
 $('auth').onsubmit=async e=>{
   e.preventDefault()
   $('submit').disabled=true
@@ -434,6 +457,7 @@ function feedback(win,n){
   statusMessage(win?'+1 клевер!':'Не повезло!')
 }
 const english={
+'Профиль игрока':'Player profile','Открыть профиль':'View profile',
 'Попытка':'Attempt','Завершено попыток':'Completed attempts','Лучшая попытка':'Best attempt',
 'С обновления':'Since update',
 'Номер старого рекорда неизвестен. Он появится при новом рекорде.':'The previous record’s attempt number is unknown. Set a new record to see it.',
@@ -455,7 +479,7 @@ const english={
 'В каждом топе видно до 100 игроков. При равном счёте место общее. Своё место всегда можно посмотреть в профиле.':'Each leaderboard shows up to 100 players. Tied scores share the same rank. Check your profile for your rank at any time.',
 'Регистрация':'Sign up','Вход':'Sign in','Создать аккаунт':'Create account',
 'Уже есть аккаунт? Войти':'Already registered? Sign in','Никнейм':'Nickname','Пароль':'Password',
-'Ник виден в рейтинге. Сохрани пароль, восстановить его пока нельзя.':'Your nickname is public. Save your password. Password recovery is unavailable.',
+'Ник и статистика попыток видны в рейтинге. Сохрани пароль, восстановить его пока нельзя.':'Your nickname and attempt stats are public. Save your password. Password recovery is unavailable.',
 'Например, Clover':'For example, Clover','От 8 символов':'At least 8 characters',
 'Здесь появятся первые завершённые серии':'First attempts will appear here',
 'Здесь появятся рекорды игроков':'Personal bests will appear here',

@@ -88,7 +88,7 @@ def state(sql,handle):
     me=sql(ranked+'SELECT * FROM ranked WHERE handle=?',handle).fetchone() if handle else None
     data={'me':dict(me) if me else None}
     for key in ('debut','best'):
-        extra=',best_attempt,since_update' if key=='best' else ''
+        extra=',debut,best,debut_rank,best_rank,completed,best_attempt,legacy'
         data[key]=[dict(r) for r in sql(ranked+f'''SELECT nick,{key} AS score,{key}_rank AS place{extra}
           FROM ranked WHERE {key} IS NOT NULL ORDER BY {key} DESC,handle LIMIT 100''')]
     return data
