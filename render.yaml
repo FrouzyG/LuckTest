@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: lucktest
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: lucktest-db
+          property: connectionString
+databases:
+  - name: lucktest-db
+    plan: free
+    ipAllowList: []
