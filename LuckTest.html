@@ -147,10 +147,26 @@ article{box-shadow:0 5px 0 #237147,0 13px 22px #49251d44}
 .player-name{padding:5px 0;margin:-5px 0;text-align:left;background:none;color:#087446;border-radius:4px;overflow-wrap:anywhere;max-width:100%;text-decoration:underline;text-decoration-color:#8ecfb3;text-underline-offset:3px}
 .player-name:hover,.player-name:focus-visible{color:#05472b;text-decoration-color:currentColor}
 article .row span{min-width:0}
+.navlinks{display:flex;align-items:center;gap:inherit;white-space:nowrap}
+#links a,#copyEmail{display:block;width:100%;padding:14px;border:1px solid #abe4c2;border-radius:14px;background:#effbf3;color:#07673d;margin-top:12px}
+#links a:hover,#copyEmail:hover{background:#def7e7}
+#links a small{display:block;margin-top:5px;font-weight:400;overflow-wrap:anywhere;color:#315d4a}
+#links a svg{float:right;width:20px;height:20px}
+#copyEmail{background:var(--green);color:white;border:none}
+#copyEmail:hover{background:#087545}
+#emailAddress{user-select:all}
+@media(max-width:850px){nav{gap:14px;padding:0 12px}#account{max-width:20%}}
+@media(max-width:640px){
+ nav{flex-wrap:wrap;height:auto;gap:6px 12px;padding:10px 12px 3px}
+ #account{max-width:35%}
+ .navlinks{order:5;flex:0 0 100%;justify-content:space-around;gap:4px;border-top:1px solid #e5f4e9}
+ .navlinks .link,.navlinks #rules{display:block;font-size:13px;padding:10px 2px}
+}
 </style>
 </head><body id="top">
 <header><nav><a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMTAgLTExMCAyMjAgMjMwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDI9Ii4zIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2E3ZmI0ZiIvPjxzdG9wIG9mZnNldD0iLjU0IiBzdG9wLWNvbG9yPSIjMzJkODQ0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDA5NzU1Ii8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJiIiB4Mj0iLjMiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNWNlYTM1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDA4MjRiIi8+PC9saW5lYXJHcmFkaWVudD4KPGcgaWQ9ImxlYWYiPgo8cGF0aCBmaWxsPSJ1cmwoI2EpIiBkPSJNMCAtNEMtMTkgLTEzIC01MCAtNDIgLTQ4IC02N0MtNDcgLTk2IC0xNiAtMTA3IDAgLTg2QzE2IC0xMDcgNDcgLTk2IDQ4IC02N0M1MCAtNDIgMTkgLTEzIDAgLTQiLz4KPHBhdGggZmlsbD0idXJsKCNiKSIgZD0iTTAgLTRRLTQgLTQ2IDAgLTg2QzE2IC0xMDcgNDcgLTk2IDQ4IC02N0M1MCAtNDIgMTkgLTEzIDAgLTQiLz4KPHBhdGggZD0iTS0zOSAtNjhRLTM2IC04OSAtMTggLTg3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMGZmYWIiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuOCIvPgo8L2c+PC9kZWZzPgo8cGF0aCBkPSJNMCAwUTE1IDc4IC00NSAxMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA1OGQ0MiIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKC0zMikiPjx1c2UgaHJlZj0iI2xlYWYiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InJvdGF0ZSg5MCkiLz48dXNlIGhyZWY9IiNsZWFmIiB0cmFuc2Zvcm09InJvdGF0ZSgxODApIi8+PHVzZSBocmVmPSIjbGVhZiIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSIvPjwvZz4KPC9zdmc+Cg==" alt=""><span>Luck</span>Test</a>
-<a href="#boards" class="link">Рейтинг</a><button class="link" id="rules">Как играть</button>
+<div class="navlinks"><a href="#boards" class="link">Рейтинг</a><button class="link" id="rules">Как играть</button>
+<button class="link" id="resources" aria-haspopup="dialog">Ресурсы</button></div>
 <button id="settings" title="Настройки" aria-label="Настройки"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h4m4 0h8M4 12h10m4 0h2M4 18h2m4 0h10"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></button>
 <button id="account">Войти</button></nav></header>
 <main>
@@ -176,6 +192,11 @@ article .row span{min-width:0}
 </div></section>
 </main>
 <dialog id="modal"><button id="close" aria-label="Закрыть">×</button>
+<section id="links" hidden><h2>Ресурсы</h2>
+<a href="https://boosty.to/frouzyg" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>Boosty<small>boosty.to/frouzyg</small></a>
+<a href="mailto:eriksonfg510@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>Почта<small id="emailAddress">eriksonfg510@gmail.com</small></a>
+<button id="copyEmail" aria-live="polite">Скопировать почту</button>
+</section>
 <section id="prefs" hidden><h2>Настройки</h2>
 <label for="language">Язык</label><select id="language"><option value="ru">Русский</option><option value="en">English</option></select>
 <label for="volume">Громкость<output id="level" for="volume">45%</output></label>
@@ -302,7 +323,7 @@ function render(result,profileOnly=false){
   }
 }
 function show(id){
-  for(const section of ['info','auth','profile','prefs'])$(section).hidden=id!==section
+  for(const section of ['info','auth','profile','prefs','links'])$(section).hidden=id!==section
   $('modal').showModal()
   if(id==='auth')$('auth').elements.nick.focus()
 }
@@ -440,6 +461,24 @@ $('volume').value=volume
 $('level').textContent=volume+'%'
 $('volume').oninput=setVolume
 $('volume').onchange=()=>{setVolume();enableAudio();chime(true)}
+$('resources').onclick=()=>{
+  $('copyEmail').textContent=t('Скопировать почту')
+  show('links')
+}
+$('copyEmail').onclick=async()=>{
+  const address=$('emailAddress')
+  try{
+    await navigator.clipboard.writeText(address.textContent)
+    $('copyEmail').textContent=t('Адрес скопирован')
+  }catch{
+    const range=document.createRange()
+    range.selectNodeContents(address)
+    const selection=window.getSelection()
+    selection.removeAllRanges()
+    selection.addRange(range)
+    $('copyEmail').textContent=t('Скопируй выделенный адрес')
+  }
+}
 $('settings').onclick=()=>show('prefs')
 $('done').onclick=()=>$('modal').close()
 function updateScore(n){
@@ -457,6 +496,8 @@ function feedback(win,n){
   statusMessage(win?'+1 клевер!':'Не повезло!')
 }
 const english={
+'Ресурсы':'Resources','Почта':'Email','Скопировать почту':'Copy email address',
+'Адрес скопирован':'Email address copied','Скопируй выделенный адрес':'Copy the selected address',
 'Профиль игрока':'Player profile','Открыть профиль':'View profile',
 'Попытка':'Attempt','Завершено попыток':'Completed attempts','Лучшая попытка':'Best attempt',
 'С обновления':'Since update',
